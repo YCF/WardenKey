@@ -113,3 +113,15 @@
   justify-content: center;
   gap: 5px;
 }
+
+.ble-bridge-label {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* 移动端顶栏只保留图标，隐藏「连接蓝牙设备 / 断开连接 / 蓝牙输入桥」文字 */
+@media (max-width: 1180px) {
+  .ble-bridge-label {
+    display: none;
+  }
+}

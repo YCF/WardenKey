@@ -71,21 +71,23 @@ export default function BleHidBridgeControl() {
       <button
         type="button"
         className={`btn ${state.connected ? 'btn-secondary' : 'btn-primary'} small ble-bridge-connect-btn`}
-        title={t('txt_ble_hid_panel_title')}
+        title={connectLabel}
+        aria-label={connectLabel}
         onClick={() => (state.connected ? disconnectBleHid() : void connectBleHid().then((ok) => { if (ok) setOpen(true); }))}
       >
         {state.connected ? <BluetoothConnected size={14} className="btn-icon" /> : <Bluetooth size={14} className="btn-icon" />}
-        {connectLabel}
+        <span className="ble-bridge-label">{connectLabel}</span>
       </button>
       {state.connected && (
         <button
           type="button"
           className="btn btn-secondary small ble-bridge-panel-btn"
           title={t('txt_ble_hid_panel_title')}
+          aria-label={t('txt_ble_hid_panel_title')}
           onClick={() => setOpen(true)}
         >
           <BluetoothConnected size={14} className="btn-icon" />
-          {t('txt_ble_hid_panel_title')}
+          <span className="ble-bridge-label">{t('txt_ble_hid_panel_title')}</span>
         </button>
       )}
 
